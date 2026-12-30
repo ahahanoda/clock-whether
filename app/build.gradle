@@ -1,0 +1,41 @@
+apply plugin: 'com.android.application'
+
+android {
+    compileSdkVersion 10
+    buildToolsVersion "30.0.3"
+
+    defaultConfig {
+        applicationId "com.ahahanoda.clockwhether"
+        minSdkVersion 3
+        targetSdkVersion 10
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        debug {
+            // Android 2.3 以前は v1 (JAR) 署名しか検証できない
+            v1SigningEnabled true
+            v2SigningEnabled false
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_6
+        targetCompatibility JavaVersion.VERSION_1_6
+    }
+
+    lintOptions {
+        // minSdk 3 に存在しない API の呼び出しを検出する
+        check 'NewApi'
+        abortOnError true
+    }
+}
+
+// 外部ライブラリは使わないため dependencies は定義しない
