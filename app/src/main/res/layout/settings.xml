@@ -12,7 +12,26 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="City" />
+            android:text="@string/search_label" />
+
+        <EditText
+            android:id="@+id/query"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/search_hint"
+            android:inputType="text"
+            android:singleLine="true" />
+
+        <Button
+            android:id="@+id/search"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/search" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/city" />
 
         <Spinner
             android:id="@+id/city"
@@ -22,7 +41,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Latitude (-90 .. 90)" />
+            android:text="@string/latitude" />
 
         <EditText
             android:id="@+id/latitude"
@@ -34,7 +53,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Longitude (-180 .. 180)" />
+            android:text="@string/longitude" />
 
         <EditText
             android:id="@+id/longitude"
@@ -42,6 +61,11 @@
             android:layout_height="wrap_content"
             android:inputType="numberDecimal|numberSigned"
             android:singleLine="true" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/color" />
 
         <RadioGroup
             android:id="@+id/theme"
@@ -53,24 +77,30 @@
                 android:id="@+id/theme_green"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Green" />
+                android:text="@string/green" />
 
             <RadioButton
                 android:id="@+id/theme_amber"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Amber" />
+                android:text="@string/amber" />
         </RadioGroup>
 
         <CheckBox
             android:id="@+id/hour24"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="24-hour clock" />
+            android:text="@string/hour24" />
+
+        <CheckBox
+            android:id="@+id/fahrenheit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/fahrenheit" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Weather data by Open-Meteo.com (CC BY 4.0)" />
+            android:text="@string/credit" />
     </LinearLayout>
 </ScrollView>

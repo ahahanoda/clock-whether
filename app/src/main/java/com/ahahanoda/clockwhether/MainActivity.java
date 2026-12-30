@@ -12,6 +12,7 @@ import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
+import android.text.format.DateFormat;
 import android.util.DisplayMetrics;
 import android.util.TypedValue;
 import android.view.KeyEvent;
@@ -19,6 +20,7 @@ import android.view.View;
 import android.view.WindowManager;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.RadioGroup;
@@ -34,14 +36,17 @@ public class MainActivity extends Activity {
     private static final long REFRESH_INTERVAL = 30 * 60 * 1000L;
     private static final long RETRY_INTERVAL = 60 * 1000L;
 
-    private static final String[] CITY_NAMES = {
-            "Tokyo", "Sapporo", "Sendai", "Niigata", "Nagoya",
-            "Osaka", "Hiroshima", "Fukuoka", "Naha", "Custom"};
+    /** res の string-array "cities" と同じ順番 */
     private static final String[][] CITY_COORDS = {
-            {"35.6895", "139.6917"}, {"43.0618", "141.3545"}, {"38.2682", "140.8694"},
-            {"37.9162", "139.0364"}, {"35.1815", "136.9066"}, {"34.6937", "135.5023"},
-            {"34.3853", "132.4553"}, {"33.5904", "130.4017"}, {"26.2124", "127.6809"}};
+            {"35.6895", "139.6917"}, {"37.5665", "126.9780"}, {"39.9042", "116.4074"},
+            {"1.3521", "103.8198"}, {"28.6139", "77.2090"}, {"55.7558", "37.6173"},
+            {"41.0082", "28.9784"}, {"30.0444", "31.2357"}, {"51.5074", "-0.1278"},
+            {"48.8566", "2.3522"}, {"52.5200", "13.4050"}, {"40.4168", "-3.7038"},
+            {"40.7128", "-74.0060"}, {"34.0522", "-118.2437"}, {"19.4326", "-99.1332"},
+            {"-23.5505", "-46.6333"}, {"-33.8688", "151.2093"}};
     private static final int CUSTOM = CITY_COORDS.length;
+    /** 華氏を標準で使う国・地域 */
+    private static final String FAHRENHEIT_COUNTRIES = " US LR BS KY PW FM MH ";
 
     private final Handler handler = new Handler();
     private final Random random = new Random();
@@ -59,6 +64,15 @@ public class MainActivity extends Activity {
     private String longitude;
     private boolean amber;
     private boolean hour24;
+    private boolean fahrenheit;
+    /** 検索で選んだ都市の名前。プリセットや手入力では空 */
+    private String placeName;
+    /** 最後に取得した天気。null は未取得 */
+    private Weather current;
+    private java.text.DateFormat dateFormat;
+    private AlertDialog results;
+    private int screenWidth;
+    private int screenHeight;
 
     private int shiftRange;
     private int shiftX;
@@ -109,7 +123,12 @@ public class MainActivity extends Activity {
         latitude = prefs.getString("latitude", CITY_COORDS[0][0]);
         longitude = prefs.getString("longitude", CITY_COORDS[0][1]);
         amber = prefs.getBoolean("amber", false);
-        hour24 = prefs.getBoolean("hour24", true);
+        hour24 = prefs.getBoolean("hour24", DateFormat.is24HourFormat(this));
+        fahrenheit = prefs.getBoolean("fahrenheit",
+                FAHRENHEIT_COUNTRIES.indexOf(" " + Locale.getDefault().getCountry() + " ") >= 0
+                        && Locale.getDefault().getCountry().length() == 2);
+        placeName = prefs.getString("place", "");
+        dateFormat = DateFormat.getDateFormat(this);
 
         applyTextSizes();
         applyColor();
@@ -126,9 +145,24 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         resumed = true;
+        // 端末の日付形式の設定が変わっていれば反映する
+        dateFormat = DateFormat.getDateFormat(this);
         handler.post(clockTask);
         handler.postDelayed(shiftTask, SHIFT_INTERVAL);
         refreshWeather();
+        if (!prefs.getBoolean("configured", false)) {
+            // 初回は設定を開いて地点を選んでもらう (ウィンドウ表示後に実行)
+            handler.post(new Runnable() {
+                public void run() {
+                    if (resumed) {
+                        prefs.edit().putBoolean("configured", true).commit();
+                        showSettings();
+                        // 閉じた後の開き方を案内する
+                        Toast.makeText(MainActivity.this, R.string.hint, Toast.LENGTH_LONG).show();
+                    }
+                }
+            });
+        }
     }
 
     @Override
@@ -142,6 +176,9 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (results != null) {
+            results.dismiss();
+        }
         if (dialog != null) {
             dialog.dismiss();
         }
@@ -159,18 +196,27 @@ public class MainActivity extends Activity {
 
     private void applyTextSizes() {
         DisplayMetrics metrics = getResources().getDisplayMetrics();
-        int width = Math.max(metrics.widthPixels, metrics.heightPixels);
-        int height = Math.min(metrics.widthPixels, metrics.heightPixels);
-        shiftRange = Math.max(6, height / 30);
+        screenWidth = Math.max(metrics.widthPixels, metrics.heightPixels);
+        screenHeight = Math.min(metrics.widthPixels, metrics.heightPixels);
+        shiftRange = Math.max(6, screenHeight / 30);
 
         // 等幅 8 文字 (00:00:00) がシフト幅を引いた画面に収まる大きさ
-        float clockSize = Math.min((width - 2 * shiftRange) * 0.19f, height * 0.40f);
-        setPixelSize(ampmView, height * 0.07f);
+        float clockSize = Math.min((screenWidth - 2 * shiftRange) * 0.19f, screenHeight * 0.40f);
+        setPixelSize(ampmView, screenHeight * 0.07f);
         setPixelSize(clockView, clockSize);
-        setPixelSize(dateView, height * 0.08f);
-        setPixelSize(weatherView, height * 0.11f);
-        setPixelSize(statusView, height * 0.05f);
         root.setPadding(shiftRange, shiftRange, shiftRange, shiftRange);
+    }
+
+    /** 言語によって長さが違うので、幅に収まらない行は文字を縮める。 */
+    private void setFitted(TextView view, String text, float heightRatio) {
+        float size = screenHeight * heightRatio;
+        setPixelSize(view, size);
+        float width = view.getPaint().measureText(text);
+        float available = (screenWidth - 2 * shiftRange) * 0.96f;
+        if (width > available) {
+            setPixelSize(view, size * available / width);
+        }
+        view.setText(text);
     }
 
     private static void setPixelSize(TextView view, float size) {
@@ -201,23 +247,46 @@ public class MainActivity extends Activity {
 
     private void updateClock() {
         Date now = new Date();
-        clockView.setText(format(hour24 ? "HH:mm:ss" : "hh:mm:ss", now));
-        dateView.setText(format("yyyy-MM-dd EEE", now).toUpperCase(Locale.US));
-        ampmView.setText(format("a", now));
+        clockView.setText(format(hour24 ? "HH:mm:ss" : "hh:mm:ss", Locale.US, now));
+        dateFormat.setTimeZone(TimeZone.getDefault());
+        setFitted(dateView, dateFormat.format(now) + "  " + format("EEE", Locale.getDefault(), now), 0.08f);
+        ampmView.setText(format("a", Locale.getDefault(), now));
         ampmView.setVisibility(hour24 ? View.INVISIBLE : View.VISIBLE);
     }
 
-    private static String format(String pattern, Date date) {
-        SimpleDateFormat formatter = new SimpleDateFormat(pattern, Locale.US);
+    private static String format(String pattern, Locale locale, Date date) {
+        SimpleDateFormat formatter = new SimpleDateFormat(pattern, locale);
         // 実行中に端末のタイムゾーンが変わっても追従する
         formatter.setTimeZone(TimeZone.getDefault());
         return formatter.format(date);
     }
 
+    private String shortTime(long time) {
+        return format(hour24 ? "HH:mm" : "h:mm a", Locale.getDefault(), new Date(time));
+    }
+
+    private void showStatus(String message) {
+        setFitted(statusView, cityName() + "  " + message, 0.05f);
+    }
+
+    private void showTemperature() {
+        String unit = fahrenheit ? "\u00B0F" : "\u00B0C";
+        if (current == null) {
+            setFitted(weatherView, "--- --.-" + unit, 0.11f);
+            return;
+        }
+        double value = fahrenheit ? current.temperature * 9 / 5 + 32 : current.temperature;
+        int textId = Weather.textId(current.code);
+        String label = textId != 0 ? getString(textId) : "WMO " + current.code;
+        setFitted(weatherView, Weather.icon(current.code) + " " + label + "  "
+                + String.format("%.1f", Double.valueOf(value)) + unit, 0.11f);
+    }
+
     private void clearWeather() {
         fetchedAt = 0;
-        weatherView.setText("--- --.-\u00B0C");
-        statusView.setText(cityName() + "  LOADING...");
+        current = null;
+        showTemperature();
+        showStatus(getString(R.string.loading));
     }
 
     private void refreshWeather() {
@@ -234,7 +303,8 @@ public class MainActivity extends Activity {
                     result = Weather.fetch(lat, lon);
                 } catch (Exception e) {
                     String message = e.getMessage();
-                    error = message != null && message.startsWith("HTTP ") ? message : "NET ERROR";
+                    error = message != null && message.startsWith("HTTP ")
+                            ? message : getString(R.string.net_error);
                 }
                 final Weather weather = result;
                 final String failure = error;
@@ -253,14 +323,13 @@ public class MainActivity extends Activity {
         }
         if (weather != null) {
             fetchedAt = System.currentTimeMillis();
-            weatherView.setText(String.format(Locale.US, "%s  %.1f\u00B0C",
-                    Weather.label(weather.code), Double.valueOf(weather.temperature)));
-            statusView.setText(cityName() + "  UPDATED " + format("HH:mm", new Date(fetchedAt)));
+            current = weather;
+            showTemperature();
+            showStatus(getString(R.string.updated, shortTime(fetchedAt)));
         } else if (fetchedAt > 0) {
-            statusView.setText(cityName() + "  " + error + " (LAST "
-                    + format("HH:mm", new Date(fetchedAt)) + ")");
+            showStatus(error + " (" + getString(R.string.last, shortTime(fetchedAt)) + ")");
         } else {
-            statusView.setText(cityName() + "  " + error + " - RETRYING");
+            showStatus(error + " - " + getString(R.string.retrying));
         }
         if (resumed) {
             handler.postDelayed(refreshTask, weather != null ? REFRESH_INTERVAL : RETRY_INTERVAL);
@@ -278,10 +347,10 @@ public class MainActivity extends Activity {
 
     private String cityName() {
         int index = cityIndex(latitude, longitude);
-        if (index == CUSTOM) {
-            return latitude + "," + longitude;
+        if (index != CUSTOM) {
+            return getResources().getStringArray(R.array.cities)[index];
         }
-        return CITY_NAMES[index].toUpperCase(Locale.US);
+        return placeName.length() > 0 ? placeName : latitude + "," + longitude;
     }
 
     private void showSettings() {
@@ -295,8 +364,18 @@ public class MainActivity extends Activity {
         final RadioGroup theme = (RadioGroup) view.findViewById(R.id.theme);
         final CheckBox hour24Input = (CheckBox) view.findViewById(R.id.hour24);
 
+        final CheckBox fahrenheitInput = (CheckBox) view.findViewById(R.id.fahrenheit);
+        final EditText queryInput = (EditText) view.findViewById(R.id.query);
+        final Button searchButton = (Button) view.findViewById(R.id.search);
+        /* 検索で選んだ地点: {名前, 緯度, 経度} */
+        final String[] picked = {placeName, latitude, longitude};
+
+        String[] presets = getResources().getStringArray(R.array.cities);
+        String[] names = new String[presets.length + 1];
+        System.arraycopy(presets, 0, names, 0, presets.length);
+        names[presets.length] = getString(R.string.custom);
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(
-                this, android.R.layout.simple_spinner_item, CITY_NAMES);
+                this, android.R.layout.simple_spinner_item, names);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         city.setAdapter(adapter);
         final int initial = cityIndex(latitude, longitude);
@@ -305,17 +384,35 @@ public class MainActivity extends Activity {
         longitudeInput.setText(longitude);
         theme.check(amber ? R.id.theme_amber : R.id.theme_green);
         hour24Input.setChecked(hour24);
+        fahrenheitInput.setChecked(fahrenheit);
+        final int[] selected = {initial};
+        searchButton.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                String query = queryInput.getText().toString().trim();
+                if (query.length() > 0) {
+                    search(query, searchButton, new PlaceListener() {
+                        public void onPlace(Geocoder.Place place) {
+                            picked[0] = place.name;
+                            picked[1] = place.latitude;
+                            picked[2] = place.longitude;
+                            selected[0] = cityIndex(place.latitude, place.longitude);
+                            city.setSelection(selected[0]);
+                            latitudeInput.setText(place.latitude);
+                            longitudeInput.setText(place.longitude);
+                        }
+                    });
+                }
+            }
+        });
 
         city.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            private int last = initial;
-
             public void onItemSelected(AdapterView<?> parent, View item, int position, long id) {
                 // 表示直後の通知では手入力値を上書きしない
-                if (position != last && position < CITY_COORDS.length) {
+                if (position != selected[0] && position < CITY_COORDS.length) {
                     latitudeInput.setText(CITY_COORDS[position][0]);
                     longitudeInput.setText(CITY_COORDS[position][1]);
                 }
-                last = position;
+                selected[0] = position;
             }
 
             public void onNothingSelected(AdapterView<?> parent) {
@@ -323,25 +420,82 @@ public class MainActivity extends Activity {
         });
 
         dialog = new AlertDialog.Builder(this)
-                .setTitle("Settings")
+                .setTitle(R.string.settings)
                 .setView(view)
-                .setPositiveButton("OK", new DialogInterface.OnClickListener() {
+                .setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int which) {
-                        saveSettings(latitudeInput.getText().toString().trim(),
-                                longitudeInput.getText().toString().trim(),
+                        String lat = latitudeInput.getText().toString().trim().replace(',', '.');
+                        String lon = longitudeInput.getText().toString().trim().replace(',', '.');
+                        boolean searched = lat.equals(picked[1]) && lon.equals(picked[2]);
+                        saveSettings(lat, lon, searched ? picked[0] : "",
                                 theme.getCheckedRadioButtonId() == R.id.theme_amber,
-                                hour24Input.isChecked());
+                                hour24Input.isChecked(), fahrenheitInput.isChecked());
                     }
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(android.R.string.cancel, null)
                 .create();
         dialog.show();
     }
 
-    private void saveSettings(String lat, String lon, boolean newAmber, boolean newHour24) {
+    private interface PlaceListener {
+        void onPlace(Geocoder.Place place);
+    }
+
+    private void search(final String query, final Button button, final PlaceListener listener) {
+        final AlertDialog owner = dialog;
+        button.setEnabled(false);
+        button.setText(R.string.searching);
+        new Thread() {
+            @Override
+            public void run() {
+                Geocoder.Place[] found = null;
+                try {
+                    found = Geocoder.search(query, Locale.getDefault().getLanguage());
+                } catch (Exception e) {
+                    // found は null のまま。下で失敗を表示する
+                }
+                final Geocoder.Place[] places = found;
+                handler.post(new Runnable() {
+                    public void run() {
+                        button.setEnabled(true);
+                        button.setText(R.string.search);
+                        // 設定画面が閉じられていたら結果は捨てる
+                        if (!isFinishing() && owner == dialog && owner.isShowing()) {
+                            showPlaces(places, listener);
+                        }
+                    }
+                });
+            }
+        }.start();
+    }
+
+    private void showPlaces(final Geocoder.Place[] places, final PlaceListener listener) {
+        if (places == null || places.length == 0) {
+            int message = places == null ? R.string.search_failed : R.string.no_results;
+            Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+            return;
+        }
+        String[] labels = new String[places.length];
+        for (int i = 0; i < places.length; i++) {
+            labels[i] = places[i].label;
+        }
+        results = new AlertDialog.Builder(this)
+                .setTitle(R.string.choose)
+                .setItems(labels, new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int which) {
+                        listener.onPlace(places[which]);
+                    }
+                })
+                .create();
+        results.show();
+    }
+
+    private void saveSettings(String lat, String lon, String place, boolean newAmber,
+            boolean newHour24, boolean newFahrenheit) {
         boolean validLocation = inRange(lat, 90) && inRange(lon, 180);
         if (!validLocation) {
-            Toast.makeText(this, "Invalid latitude / longitude", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, R.string.invalid, Toast.LENGTH_LONG).show();
+            place = placeName;
             lat = latitude;
             lon = longitude;
         }
@@ -350,6 +504,8 @@ public class MainActivity extends Activity {
         longitude = lon;
         amber = newAmber;
         hour24 = newHour24;
+        fahrenheit = newFahrenheit;
+        placeName = place;
 
         // apply() は API 9 からなので commit() を使う
         prefs.edit()
@@ -357,12 +513,16 @@ public class MainActivity extends Activity {
                 .putString("longitude", longitude)
                 .putBoolean("amber", amber)
                 .putBoolean("hour24", hour24)
+                .putBoolean("fahrenheit", fahrenheit)
+                .putString("place", placeName)
                 .commit();
 
         applyColor();
         updateClock();
         if (moved) {
             clearWeather();
+        } else {
+            showTemperature();
         }
         refreshWeather();
     }

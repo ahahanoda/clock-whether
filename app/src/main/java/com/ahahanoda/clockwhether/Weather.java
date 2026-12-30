@@ -1,9 +1,6 @@
 package com.ahahanoda.clockwhether;
 
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
-import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.Locale;
 
@@ -25,49 +22,49 @@ final class Weather {
                 "http://api.open-meteo.com/v1/forecast?latitude=%.4f&longitude=%.4f"
                         + "&current=temperature_2m,weather_code",
                 Double.valueOf(latitude), Double.valueOf(longitude)));
-        HttpURLConnection connection = (HttpURLConnection) url.openConnection();
-        try {
-            connection.setConnectTimeout(15000);
-            connection.setReadTimeout(15000);
-            int status = connection.getResponseCode();
-            if (status != HttpURLConnection.HTTP_OK) {
-                throw new IOException("HTTP " + status);
-            }
-            BufferedReader reader = new BufferedReader(
-                    new InputStreamReader(connection.getInputStream(), "UTF-8"));
-            StringBuilder body = new StringBuilder();
-            try {
-                String line;
-                while ((line = reader.readLine()) != null) {
-                    body.append(line);
-                }
-            } finally {
-                reader.close();
-            }
-            JSONObject current = new JSONObject(body.toString()).getJSONObject("current");
-            return new Weather(current.getDouble("temperature_2m"), current.getInt("weather_code"));
-        } finally {
-            connection.disconnect();
+        JSONObject current = Http.getJson(url).getJSONObject("current");
+        return new Weather(current.getDouble("temperature_2m"), current.getInt("weather_code"));
+    }
+
+    /** WMO 天気コードの ASCII アイコン。 */
+    static String icon(int code) {
+        switch (textId(code)) {
+            case R.string.sunny:
+                return "(*)";
+            case R.string.cloudy:
+                return "(~)";
+            case R.string.fog:
+                return "===";
+            case R.string.drizzle:
+                return ",,,";
+            case R.string.rain:
+                return "///";
+            case R.string.snow:
+                return "***";
+            case R.string.thunder:
+                return "/!/";
+            default:
+                return "???";
         }
     }
 
-    /** WMO 天気コードを ASCII アイコン付きのラベルに変換する。 */
-    static String label(int code) {
+    /** WMO 天気コードに対応する文字列リソース。未知のコードは 0。 */
+    static int textId(int code) {
         if (code == 0 || code == 1) {
-            return "(*) SUNNY";
+            return R.string.sunny;
         } else if (code == 2 || code == 3) {
-            return "(~) CLOUDY";
+            return R.string.cloudy;
         } else if (code == 45 || code == 48) {
-            return "=== FOG";
+            return R.string.fog;
         } else if (code >= 51 && code <= 57) {
-            return ",,, DRIZZLE";
+            return R.string.drizzle;
         } else if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) {
-            return "/// RAIN";
+            return R.string.rain;
         } else if ((code >= 71 && code <= 77) || code == 85 || code == 86) {
-            return "*** SNOW";
+            return R.string.snow;
         } else if (code >= 95 && code <= 99) {
-            return "/!/ THUNDER";
+            return R.string.thunder;
         }
-        return "??? WMO " + code;
+        return 0;
     }
 }

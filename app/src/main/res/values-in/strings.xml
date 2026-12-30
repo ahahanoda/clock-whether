@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sunny">CERAH</string>
+    <string name="cloudy">BERAWAN</string>
+    <string name="fog">KABUT</string>
+    <string name="drizzle">GERIMIS</string>
+    <string name="rain">HUJAN</string>
+    <string name="snow">SALJU</string>
+    <string name="thunder">BADAI PETIR</string>
+    <string name="loading">Memuat...</string>
+    <string name="updated">Diperbarui %s</string>
+    <string name="net_error">Kesalahan jaringan</string>
+    <string name="retrying">Mencoba lagi</string>
+    <string name="last">Pembaruan terakhir %s</string>
+    <string name="settings">Setelan</string>
+    <string name="city">Kota</string>
+    <string name="custom">Kustom</string>
+    <string name="search_label">Cari kota mana pun</string>
+    <string name="search_hint">Nama kota</string>
+    <string name="search">Cari</string>
+    <string name="searching">Mencari...</string>
+    <string name="no_results">Kota tidak ditemukan</string>
+    <string name="search_failed">Pencarian gagal</string>
+    <string name="choose">Pilih kota</string>
+    <string name="latitude">Lintang (-90 .. 90)</string>
+    <string name="longitude">Bujur (-180 .. 180)</string>
+    <string name="color">Warna</string>
+    <string name="green">Hijau</string>
+    <string name="amber">Kuning amber</string>
+    <string name="hour24">Format 24 jam</string>
+    <string name="fahrenheit">Fahrenheit (°F)</string>
+    <string name="invalid">Lintang atau bujur tidak valid</string>
+    <string name="hint">Ketuk layar untuk membuka setelan</string>
+    <string name="credit">Data cuaca dari Open-Meteo.com (CC BY 4.0)</string>
+    <string-array name="cities">
+        <item>Tokyo</item>
+        <item>Seoul</item>
+        <item>Beijing</item>
+        <item>Singapura</item>
+        <item>Delhi</item>
+        <item>Moscow</item>
+        <item>Istanbul</item>
+        <item>Kairo</item>
+        <item>London</item>
+        <item>Paris</item>
+        <item>Berlin</item>
+        <item>Madrid</item>
+        <item>New York</item>
+        <item>Los Angeles</item>
+        <item>Mexico City</item>
+        <item>Sao Paulo</item>
+        <item>Sydney</item>
+    </string-array>
+</resources>

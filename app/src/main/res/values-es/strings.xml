@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sunny">SOLEADO</string>
+    <string name="cloudy">NUBLADO</string>
+    <string name="fog">NIEBLA</string>
+    <string name="drizzle">LLOVIZNA</string>
+    <string name="rain">LLUVIA</string>
+    <string name="snow">NIEVE</string>
+    <string name="thunder">TORMENTA</string>
+    <string name="loading">Cargando...</string>
+    <string name="updated">Actualizado %s</string>
+    <string name="net_error">Error de red</string>
+    <string name="retrying">Reintentando</string>
+    <string name="last">Última actualización %s</string>
+    <string name="settings">Ajustes</string>
+    <string name="city">Ciudad</string>
+    <string name="custom">Personalizado</string>
+    <string name="search_label">Buscar cualquier ciudad</string>
+    <string name="search_hint">Nombre de la ciudad</string>
+    <string name="search">Buscar</string>
+    <string name="searching">Buscando...</string>
+    <string name="no_results">No se encontró la ciudad</string>
+    <string name="search_failed">Error en la búsqueda</string>
+    <string name="choose">Elige una ciudad</string>
+    <string name="latitude">Latitud (-90 .. 90)</string>
+    <string name="longitude">Longitud (-180 .. 180)</string>
+    <string name="color">Color</string>
+    <string name="green">Verde</string>
+    <string name="amber">Ámbar</string>
+    <string name="hour24">Reloj de 24 horas</string>
+    <string name="fahrenheit">Fahrenheit (°F)</string>
+    <string name="invalid">Latitud o longitud no válida</string>
+    <string name="hint">Toca la pantalla para abrir los ajustes</string>
+    <string name="credit">Datos del tiempo de Open-Meteo.com (CC BY 4.0)</string>
+    <string-array name="cities">
+        <item>Tokio</item>
+        <item>Seúl</item>
+        <item>Pekín</item>
+        <item>Singapur</item>
+        <item>Delhi</item>
+        <item>Moscú</item>
+        <item>Estambul</item>
+        <item>El Cairo</item>
+        <item>Londres</item>
+        <item>París</item>
+        <item>Berlín</item>
+        <item>Madrid</item>
+        <item>Nueva York</item>
+        <item>Los Ángeles</item>
+        <item>Ciudad de México</item>
+        <item>São Paulo</item>
+        <item>Sídney</item>
+    </string-array>
+</resources>

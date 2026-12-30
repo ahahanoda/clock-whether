@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sunny">GÜNEŞLİ</string>
+    <string name="cloudy">BULUTLU</string>
+    <string name="fog">SİS</string>
+    <string name="drizzle">ÇİSELEME</string>
+    <string name="rain">YAĞMUR</string>
+    <string name="snow">KAR</string>
+    <string name="thunder">FIRTINA</string>
+    <string name="loading">Yükleniyor...</string>
+    <string name="updated">Güncellendi %s</string>
+    <string name="net_error">Ağ hatası</string>
+    <string name="retrying">Yeniden deneniyor</string>
+    <string name="last">Son güncelleme %s</string>
+    <string name="settings">Ayarlar</string>
+    <string name="city">Şehir</string>
+    <string name="custom">Özel</string>
+    <string name="search_label">Herhangi bir şehri ara</string>
+    <string name="search_hint">Şehir adı</string>
+    <string name="search">Ara</string>
+    <string name="searching">Aranıyor...</string>
+    <string name="no_results">Şehir bulunamadı</string>
+    <string name="search_failed">Arama başarısız</string>
+    <string name="choose">Şehir seçin</string>
+    <string name="latitude">Enlem (-90 .. 90)</string>
+    <string name="longitude">Boylam (-180 .. 180)</string>
+    <string name="color">Renk</string>
+    <string name="green">Yeşil</string>
+    <string name="amber">Kehribar</string>
+    <string name="hour24">24 saat biçimi</string>
+    <string name="fahrenheit">Fahrenheit (°F)</string>
+    <string name="invalid">Geçersiz enlem veya boylam</string>
+    <string name="hint">Ayarlar için ekrana dokunun</string>
+    <string name="credit">Hava durumu verisi: Open-Meteo.com (CC BY 4.0)</string>
+    <string-array name="cities">
+        <item>Tokyo</item>
+        <item>Seul</item>
+        <item>Pekin</item>
+        <item>Singapur</item>
+        <item>Delhi</item>
+        <item>Moskova</item>
+        <item>İstanbul</item>
+        <item>Kahire</item>
+        <item>Londra</item>
+        <item>Paris</item>
+        <item>Berlin</item>
+        <item>Madrid</item>
+        <item>New York</item>
+        <item>Los Angeles</item>
+        <item>Meksiko</item>
+        <item>São Paulo</item>
+        <item>Sidney</item>
+    </string-array>
+</resources>

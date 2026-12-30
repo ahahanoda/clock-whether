@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sunny">晴れ</string>
+    <string name="cloudy">くもり</string>
+    <string name="fog">霧</string>
+    <string name="drizzle">霧雨</string>
+    <string name="rain">雨</string>
+    <string name="snow">雪</string>
+    <string name="thunder">雷雨</string>
+    <string name="loading">読み込み中...</string>
+    <string name="updated">%s 更新</string>
+    <string name="net_error">通信エラー</string>
+    <string name="retrying">再試行します</string>
+    <string name="last">最終更新 %s</string>
+    <string name="settings">設定</string>
+    <string name="city">都市</string>
+    <string name="custom">手入力</string>
+    <string name="search_label">世界の都市を検索</string>
+    <string name="search_hint">都市名</string>
+    <string name="search">検索</string>
+    <string name="searching">検索中...</string>
+    <string name="no_results">都市が見つかりません</string>
+    <string name="search_failed">検索に失敗しました</string>
+    <string name="choose">都市を選択</string>
+    <string name="latitude">緯度 (-90 .. 90)</string>
+    <string name="longitude">経度 (-180 .. 180)</string>
+    <string name="color">文字色</string>
+    <string name="green">グリーン</string>
+    <string name="amber">アンバー</string>
+    <string name="hour24">24時間表示</string>
+    <string name="fahrenheit">華氏 (°F)</string>
+    <string name="invalid">緯度または経度が正しくありません</string>
+    <string name="hint">画面をタップすると設定を開きます</string>
+    <string name="credit">天気データ: Open-Meteo.com (CC BY 4.0)</string>
+    <string-array name="cities">
+        <item>東京</item>
+        <item>ソウル</item>
+        <item>北京</item>
+        <item>シンガポール</item>
+        <item>デリー</item>
+        <item>モスクワ</item>
+        <item>イスタンブール</item>
+        <item>カイロ</item>
+        <item>ロンドン</item>
+        <item>パリ</item>
+        <item>ベルリン</item>
+        <item>マドリード</item>
+        <item>ニューヨーク</item>
+        <item>ロサンゼルス</item>
+        <item>メキシコシティ</item>
+        <item>サンパウロ</item>
+        <item>シドニー</item>
+    </string-array>
+</resources>

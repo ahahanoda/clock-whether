@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sunny">晴</string>
+    <string name="cloudy">多雲</string>
+    <string name="fog">霧</string>
+    <string name="drizzle">毛毛雨</string>
+    <string name="rain">雨</string>
+    <string name="snow">雪</string>
+    <string name="thunder">雷雨</string>
+    <string name="loading">載入中...</string>
+    <string name="updated">%s 更新</string>
+    <string name="net_error">網路錯誤</string>
+    <string name="retrying">正在重試</string>
+    <string name="last">上次更新 %s</string>
+    <string name="settings">設定</string>
+    <string name="city">城市</string>
+    <string name="custom">自訂</string>
+    <string name="search_label">搜尋任何城市</string>
+    <string name="search_hint">城市名稱</string>
+    <string name="search">搜尋</string>
+    <string name="searching">搜尋中...</string>
+    <string name="no_results">找不到城市</string>
+    <string name="search_failed">搜尋失敗</string>
+    <string name="choose">選擇城市</string>
+    <string name="latitude">緯度 (-90 .. 90)</string>
+    <string name="longitude">經度 (-180 .. 180)</string>
+    <string name="color">文字顏色</string>
+    <string name="green">綠色</string>
+    <string name="amber">琥珀色</string>
+    <string name="hour24">24小時制</string>
+    <string name="fahrenheit">華氏 (°F)</string>
+    <string name="invalid">緯度或經度無效</string>
+    <string name="hint">輕觸螢幕開啟設定</string>
+    <string name="credit">天氣資料來自 Open-Meteo.com (CC BY 4.0)</string>
+    <string-array name="cities">
+        <item>東京</item>
+        <item>首爾</item>
+        <item>北京</item>
+        <item>新加坡</item>
+        <item>德里</item>
+        <item>莫斯科</item>
+        <item>伊斯坦堡</item>
+        <item>開羅</item>
+        <item>倫敦</item>
+        <item>巴黎</item>
+        <item>柏林</item>
+        <item>馬德里</item>
+        <item>紐約</item>
+        <item>洛杉磯</item>
+        <item>墨西哥城</item>
+        <item>聖保羅</item>
+        <item>雪梨</item>
+    </string-array>
+</resources>

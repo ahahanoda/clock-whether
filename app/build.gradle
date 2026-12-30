@@ -1,5 +1,10 @@
 apply plugin: 'com.android.application'
 
+// GitHub Actions では実行番号がそのまま versionCode になる
+def buildNumber = (System.getenv('BUILD_NUMBER') ?: '1').toInteger()
+// 固定の署名鍵 (任意)。未指定ならデバッグ鍵で署名する
+def keystorePath = System.getenv('SIGNING_KEYSTORE')
+
 android {
     compileSdkVersion 10
     buildToolsVersion "30.0.3"
@@ -8,13 +13,23 @@ android {
         applicationId "com.ahahanoda.clockwhether"
         minSdkVersion 3
         targetSdkVersion 10
-        versionCode 1
-        versionName "1.0"
+        versionCode buildNumber
+        versionName "1.1.${buildNumber}"
     }
 
+    // Android 2.3 以前は v1 (JAR) 署名しか検証できない
     signingConfigs {
         debug {
-            // Android 2.3 以前は v1 (JAR) 署名しか検証できない
+            v1SigningEnabled true
+            v2SigningEnabled false
+        }
+        release {
+            if (keystorePath) {
+                storeFile file(keystorePath)
+                storePassword System.getenv('SIGNING_PASSWORD')
+                keyAlias 'release'
+                keyPassword System.getenv('SIGNING_PASSWORD')
+            }
             v1SigningEnabled true
             v2SigningEnabled false
         }
@@ -24,11 +39,19 @@ android {
         debug {
             signingConfig signingConfigs.debug
         }
+        release {
+            signingConfig keystorePath ? signingConfigs.release : signingConfigs.debug
+        }
     }
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_6
         targetCompatibility JavaVersion.VERSION_1_6
+    }
+
+    lintOptions {
+        // targetSdk 10 は意図的。Google Play 向けの検査でビルドを止めない
+        checkReleaseBuilds false
     }
 }
 

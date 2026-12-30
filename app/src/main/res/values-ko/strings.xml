@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sunny">맑음</string>
+    <string name="cloudy">흐림</string>
+    <string name="fog">안개</string>
+    <string name="drizzle">이슬비</string>
+    <string name="rain">비</string>
+    <string name="snow">눈</string>
+    <string name="thunder">뇌우</string>
+    <string name="loading">불러오는 중...</string>
+    <string name="updated">%s 업데이트</string>
+    <string name="net_error">네트워크 오류</string>
+    <string name="retrying">다시 시도합니다</string>
+    <string name="last">마지막 업데이트 %s</string>
+    <string name="settings">설정</string>
+    <string name="city">도시</string>
+    <string name="custom">직접 입력</string>
+    <string name="search_label">전 세계 도시 검색</string>
+    <string name="search_hint">도시 이름</string>
+    <string name="search">검색</string>
+    <string name="searching">검색 중...</string>
+    <string name="no_results">도시를 찾을 수 없습니다</string>
+    <string name="search_failed">검색에 실패했습니다</string>
+    <string name="choose">도시 선택</string>
+    <string name="latitude">위도 (-90 .. 90)</string>
+    <string name="longitude">경도 (-180 .. 180)</string>
+    <string name="color">글자 색</string>
+    <string name="green">초록</string>
+    <string name="amber">호박색</string>
+    <string name="hour24">24시간 표시</string>
+    <string name="fahrenheit">화씨 (°F)</string>
+    <string name="invalid">위도 또는 경도가 잘못되었습니다</string>
+    <string name="hint">화면을 터치하면 설정이 열립니다</string>
+    <string name="credit">날씨 데이터: Open-Meteo.com (CC BY 4.0)</string>
+    <string-array name="cities">
+        <item>도쿄</item>
+        <item>서울</item>
+        <item>베이징</item>
+        <item>싱가포르</item>
+        <item>델리</item>
+        <item>모스크바</item>
+        <item>이스탄불</item>
+        <item>카이로</item>
+        <item>런던</item>
+        <item>파리</item>
+        <item>베를린</item>
+        <item>마드리드</item>
+        <item>뉴욕</item>
+        <item>로스앤젤레스</item>
+        <item>멕시코시티</item>
+        <item>상파울루</item>
+        <item>시드니</item>
+    </string-array>
+</resources>

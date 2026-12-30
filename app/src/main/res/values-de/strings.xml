@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sunny">SONNIG</string>
+    <string name="cloudy">BEWÖLKT</string>
+    <string name="fog">NEBEL</string>
+    <string name="drizzle">NIESEL</string>
+    <string name="rain">REGEN</string>
+    <string name="snow">SCHNEE</string>
+    <string name="thunder">GEWITTER</string>
+    <string name="loading">Laden...</string>
+    <string name="updated">Stand %s</string>
+    <string name="net_error">Netzwerkfehler</string>
+    <string name="retrying">Neuer Versuch</string>
+    <string name="last">Zuletzt %s</string>
+    <string name="settings">Einstellungen</string>
+    <string name="city">Stadt</string>
+    <string name="custom">Eigene</string>
+    <string name="search_label">Beliebige Stadt suchen</string>
+    <string name="search_hint">Stadtname</string>
+    <string name="search">Suchen</string>
+    <string name="searching">Suche...</string>
+    <string name="no_results">Keine Stadt gefunden</string>
+    <string name="search_failed">Suche fehlgeschlagen</string>
+    <string name="choose">Stadt wählen</string>
+    <string name="latitude">Breitengrad (-90 .. 90)</string>
+    <string name="longitude">Längengrad (-180 .. 180)</string>
+    <string name="color">Farbe</string>
+    <string name="green">Grün</string>
+    <string name="amber">Bernstein</string>
+    <string name="hour24">24-Stunden-Format</string>
+    <string name="fahrenheit">Fahrenheit (°F)</string>
+    <string name="invalid">Ungültiger Breiten- oder Längengrad</string>
+    <string name="hint">Bildschirm antippen für Einstellungen</string>
+    <string name="credit">Wetterdaten: Open-Meteo.com (CC BY 4.0)</string>
+    <string-array name="cities">
+        <item>Tokio</item>
+        <item>Seoul</item>
+        <item>Peking</item>
+        <item>Singapur</item>
+        <item>Delhi</item>
+        <item>Moskau</item>
+        <item>Istanbul</item>
+        <item>Kairo</item>
+        <item>London</item>
+        <item>Paris</item>
+        <item>Berlin</item>
+        <item>Madrid</item>
+        <item>New York</item>
+        <item>Los Angeles</item>
+        <item>Mexiko-Stadt</item>
+        <item>São Paulo</item>
+        <item>Sydney</item>
+    </string-array>
+</resources>

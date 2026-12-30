@@ -1,16 +1,22 @@
-name: Build APK
+name: Build and release APK
 
 on:
   push:
     branches: [main]
+    paths-ignore: ['**.md']
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: release
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      BUILD_NUMBER: ${{ github.run_number }}
     steps:
       - uses: actions/checkout@v5
 
@@ -27,8 +33,23 @@ jobs:
           yes | "$SDKMANAGER" --licenses > /dev/null || true
           "$SDKMANAGER" "platforms;android-10" "build-tools;30.0.3" "platforms;android-3"
 
+      # Secrets が登録されていれば固定の鍵で署名する
+      - name: Prepare signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$PASSWORD" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d -i > "$RUNNER_TEMP/release.jks"
+            echo "SIGNING_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Signing secrets are not set. The APK is signed with a temporary debug key."
+          fi
+
       - name: Build
-        run: ./gradlew assembleDebug --stacktrace
+        env:
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: ./gradlew assembleDebug assembleRelease --stacktrace
 
       # compileSdk 10 では API 4 以降の呼び出しもコンパイルできてしまうため、API 3 の android.jar でも確認する
       - name: Check that the sources compile against API 3
@@ -36,27 +57,46 @@ jobs:
           mkdir -p /tmp/api3
           javac -encoding UTF-8 -source 1.6 -target 1.6 \
             -bootclasspath "$ANDROID_HOME/platforms/android-3/android.jar" \
-            -classpath app/build/intermediates/compile_and_runtime_not_namespaced_r_class_jar/debug/R.jar \
+            -classpath app/build/intermediates/compile_and_runtime_not_namespaced_r_class_jar/release/R.jar \
             -d /tmp/api3 app/src/main/java/com/ahahanoda/clockwhether/*.java
 
       - name: Verify APK
         run: |
-          APK=app/build/outputs/apk/debug/app-debug.apk
+          APK=app/build/outputs/apk/release/app-release.apk
           BT="$ANDROID_HOME/build-tools/30.0.3"
-          "$BT/aapt" dump badging "$APK"
+          "$BT/aapt" dump badging "$APK" | grep -E '^(package|sdkVersion|targetSdk|uses-permission|locales)|application-label'
           "$BT/apksigner" verify --verbose --min-sdk-version 3 "$APK" | tee verify.txt
           grep -q 'v1 scheme (JAR signing): true' verify.txt
           grep -q 'v2 scheme (APK Signature Scheme v2): false' verify.txt
-          unzip -p "$APK" META-INF/CERT.SF | head -n 8
-          unzip -p "$APK" META-INF/CERT.RSA | openssl pkcs7 -inform DER -print_certs -text | grep 'Signature Algorithm'
+          unzip -p "$APK" 'META-INF/*.RSA' | openssl pkcs7 -inform DER -print_certs -text | grep 'Signature Algorithm'
 
-      - name: Check the weather API over plain HTTP
+      - name: Check the Open-Meteo APIs over plain HTTP
         continue-on-error: true
         run: |
           curl -sS -i --max-time 30 'http://api.open-meteo.com/v1/forecast?latitude=35.6895&longitude=139.6917&current=temperature_2m,weather_code'
+          echo
+          curl -sS -i --max-time 30 'http://geocoding-api.open-meteo.com/v1/search?count=3&format=json&language=ja&name=%E5%A4%A7%E9%98%AA'
 
       - uses: actions/upload-artifact@v6
         with:
           name: app-debug
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Publish to GitHub Releases
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="1.1.$BUILD_NUMBER"
+          APK="clock-and-whether-$VERSION.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$APK"
+          cp .github/release-notes.md notes.md
+          if [ -z "$SIGNING_KEYSTORE" ]; then
+            printf '\n> **Note:** this build uses a temporary key. Uninstall any older version before installing.\n> この版は一時的な鍵で署名しています。古い版をアンインストールしてから入れてください。\n' >> notes.md
+          fi
+          if gh release view "v$VERSION" > /dev/null 2>&1; then
+            gh release upload "v$VERSION" "$APK" --clobber
+          else
+            gh release create "v$VERSION" "$APK" --title "clock and whether $VERSION" --notes-file notes.md --target "$GITHUB_SHA"
+          fi

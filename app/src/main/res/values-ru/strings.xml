@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sunny">ЯСНО</string>
+    <string name="cloudy">ОБЛАЧНО</string>
+    <string name="fog">ТУМАН</string>
+    <string name="drizzle">МОРОСЬ</string>
+    <string name="rain">ДОЖДЬ</string>
+    <string name="snow">СНЕГ</string>
+    <string name="thunder">ГРОЗА</string>
+    <string name="loading">Загрузка...</string>
+    <string name="updated">Обновлено в %s</string>
+    <string name="net_error">Ошибка сети</string>
+    <string name="retrying">Повторная попытка</string>
+    <string name="last">Последнее обновление %s</string>
+    <string name="settings">Настройки</string>
+    <string name="city">Город</string>
+    <string name="custom">Другой</string>
+    <string name="search_label">Поиск любого города</string>
+    <string name="search_hint">Название города</string>
+    <string name="search">Найти</string>
+    <string name="searching">Поиск...</string>
+    <string name="no_results">Город не найден</string>
+    <string name="search_failed">Ошибка поиска</string>
+    <string name="choose">Выберите город</string>
+    <string name="latitude">Широта (-90 .. 90)</string>
+    <string name="longitude">Долгота (-180 .. 180)</string>
+    <string name="color">Цвет</string>
+    <string name="green">Зелёный</string>
+    <string name="amber">Янтарный</string>
+    <string name="hour24">24-часовой формат</string>
+    <string name="fahrenheit">Фаренгейт (°F)</string>
+    <string name="invalid">Неверная широта или долгота</string>
+    <string name="hint">Коснитесь экрана, чтобы открыть настройки</string>
+    <string name="credit">Данные о погоде: Open-Meteo.com (CC BY 4.0)</string>
+    <string-array name="cities">
+        <item>Токио</item>
+        <item>Сеул</item>
+        <item>Пекин</item>
+        <item>Сингапур</item>
+        <item>Дели</item>
+        <item>Москва</item>
+        <item>Стамбул</item>
+        <item>Каир</item>
+        <item>Лондон</item>
+        <item>Париж</item>
+        <item>Берлин</item>
+        <item>Мадрид</item>
+        <item>Нью-Йорк</item>
+        <item>Лос-Анджелес</item>
+        <item>Мехико</item>
+        <item>Сан-Паулу</item>
+        <item>Сидней</item>
+    </string-array>
+</resources>
