@@ -25,13 +25,19 @@ jobs:
           export JAVA_HOME="$JAVA_HOME_17_X64"
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --licenses > /dev/null || true
-          "$SDKMANAGER" "platforms;android-10" "build-tools;30.0.3"
+          "$SDKMANAGER" "platforms;android-10" "build-tools;30.0.3" "platforms;android-3"
 
       - name: Build
         run: ./gradlew assembleDebug --stacktrace
 
-      - name: Check API level compatibility
-        run: ./gradlew lintDebug --stacktrace
+      # compileSdk 10 では API 4 以降の呼び出しもコンパイルできてしまうため、API 3 の android.jar でも確認する
+      - name: Check that the sources compile against API 3
+        run: |
+          mkdir -p /tmp/api3
+          javac -encoding UTF-8 -source 1.6 -target 1.6 \
+            -bootclasspath "$ANDROID_HOME/platforms/android-3/android.jar" \
+            -classpath app/build/intermediates/compile_and_runtime_not_namespaced_r_class_jar/debug/R.jar \
+            -d /tmp/api3 app/src/main/java/com/ahahanoda/clockwhether/*.java
 
       - name: Verify APK
         run: |
