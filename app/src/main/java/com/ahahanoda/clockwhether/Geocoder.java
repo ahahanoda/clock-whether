@@ -45,8 +45,22 @@ final class Geocoder {
     static Place[] search(String query, String language) throws IOException, JSONException {
         // Java はインドネシア語を旧コード "in" で返す
         String code = "in".equals(language) ? "id" : language;
+        Place[] places = request(query, code);
+        // API は 2 文字だと完全一致になるため、"大阪" のような名前は "大阪市" でも探す
+        if (places.length == 0 && query.length() == 2 && isHan(query.charAt(0))) {
+            places = request(query + "\u5E02", code);
+        }
+        return places;
+    }
+
+    private static boolean isHan(char c) {
+        return c >= '\u4E00' && c <= '\u9FFF';
+    }
+
+    private static Place[] request(String query, String language)
+            throws IOException, JSONException {
         URL url = new URL("http://geocoding-api.open-meteo.com/v1/search?count=10&format=json"
-                + "&language=" + URLEncoder.encode(code, "UTF-8")
+                + "&language=" + URLEncoder.encode(language, "UTF-8")
                 + "&name=" + URLEncoder.encode(query, "UTF-8"));
         JSONArray results = Http.getJson(url).optJSONArray("results");
         if (results == null) {

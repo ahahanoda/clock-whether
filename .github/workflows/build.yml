@@ -75,7 +75,13 @@ jobs:
         run: |
           curl -sS -i --max-time 30 'http://api.open-meteo.com/v1/forecast?latitude=35.6895&longitude=139.6917&current=temperature_2m,weather_code'
           echo
-          curl -sS -i --max-time 30 'http://geocoding-api.open-meteo.com/v1/search?count=3&format=json&language=ja&name=%E5%A4%A7%E9%98%AA'
+          echo
+          # 都市検索: 言語と検索語の組み合わせ (大阪市, 大阪, 京都市, 北京, 서울, Москва, Osaka)
+          for q in ja:%E5%A4%A7%E9%98%AA%E5%B8%82 ja:%E5%A4%A7%E9%98%AA ja:%E4%BA%AC%E9%83%BD%E5%B8%82 zh:%E5%8C%97%E4%BA%AC ko:%EC%84%9C%EC%9A%B8 ru:%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0 en:Osaka; do
+            echo "== $q"
+            curl -sS --max-time 30 "http://geocoding-api.open-meteo.com/v1/search?count=2&format=json&language=${q%%:*}&name=${q#*:}" | cut -c1-250
+            echo
+          done
 
       - uses: actions/upload-artifact@v6
         with:
