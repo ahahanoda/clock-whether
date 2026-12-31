@@ -46,15 +46,26 @@ final class Geocoder {
         // Java はインドネシア語を旧コード "in" で返す
         String code = "in".equals(language) ? "id" : language;
         Place[] places = request(query, code);
-        // API は 2 文字だと完全一致になるため、"大阪" のような名前は "大阪市" でも探す
-        if (places.length == 0 && query.length() == 2 && isHan(query.charAt(0))) {
-            places = request(query + "\u5E02", code);
+        // API は 2 文字だと完全一致になるので、"大阪市" "부산광역시" のように行政区分を補って再検索する
+        if (places.length == 0 && query.length() == 2) {
+            String[] suffixes = suffixes(query.charAt(0));
+            for (int i = 0; i < suffixes.length && places.length == 0; i++) {
+                places = request(query + suffixes[i], code);
+            }
         }
         return places;
     }
 
-    private static boolean isHan(char c) {
-        return c >= '\u4E00' && c <= '\u9FFF';
+    private static String[] suffixes(char first) {
+        if (first >= '\u4E00' && first <= '\u9FFF') {
+            // 漢字: 市, 都
+            return new String[] {"\u5E02", "\u90FD"};
+        }
+        if (first >= '\uAC00' && first <= '\uD7A3') {
+            // ハングル: 특별시, 광역시, 시
+            return new String[] {"\uD2B9\uBCC4\uC2DC", "\uAD11\uC5ED\uC2DC", "\uC2DC"};
+        }
+        return new String[0];
     }
 
     private static Place[] request(String query, String language)
