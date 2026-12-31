@@ -32,6 +32,10 @@
     <string name="invalid">Latitude ou longitude non valide</string>
     <string name="hint">Touchez l\'écran pour ouvrir les réglages</string>
     <string name="credit">Données météo : Open-Meteo.com (CC BY 4.0)</string>
+    <string name="language">Langue</string>
+    <string name="system_default">Langue du système</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Annuler</string>
     <string-array name="cities">
         <item>Tokyo</item>
         <item>Séoul</item>

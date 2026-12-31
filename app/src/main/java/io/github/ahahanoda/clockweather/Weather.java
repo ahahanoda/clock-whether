@@ -1,4 +1,4 @@
-package com.android.clock.weather;
+package io.github.ahahanoda.clockweather;
 
 import java.io.IOException;
 import java.net.URL;

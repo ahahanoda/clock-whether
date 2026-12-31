@@ -32,6 +32,10 @@
     <string name="invalid">Geçersiz enlem veya boylam</string>
     <string name="hint">Ayarlar için ekrana dokunun</string>
     <string name="credit">Hava durumu verisi: Open-Meteo.com (CC BY 4.0)</string>
+    <string name="language">Dil</string>
+    <string name="system_default">Sistem dili</string>
+    <string name="ok">Tamam</string>
+    <string name="cancel">İptal</string>
     <string-array name="cities">
         <item>Tokyo</item>
         <item>Seul</item>

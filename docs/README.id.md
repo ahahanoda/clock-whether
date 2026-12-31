@@ -11,6 +11,7 @@ Jam meja retro dengan cuaca untuk Android 1.5 (API 3) hingga 2.3 dan yang lebih 
 - °C / °F, format 12 / 24 jam, format tanggal mengikuti perangkat
 - Pencegah burn-in: tampilan bergeser beberapa piksel tiap menit dan layar tetap menyala
 - Ketuk layar atau tekan Menu untuk membuka setelan
+- Bahasa bisa diganti di setelan (14 bahasa)
 
 ## Pemasangan
 

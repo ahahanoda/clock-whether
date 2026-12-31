@@ -11,6 +11,7 @@ Retro zegar biurkowy z pogodą dla Androida 1.5 (API 3) – 2.3 i nowszych. Bez 
 - °C / °F, format 12 / 24-godzinny, format daty jak w urządzeniu
 - Ochrona przed wypaleniem: obraz co minutę przesuwa się o kilka pikseli, ekran nie gaśnie
 - Dotknij ekranu lub naciśnij Menu, aby otworzyć ustawienia
+- Język można zmienić w ustawieniach (14 języków)
 
 ## Instalacja
 

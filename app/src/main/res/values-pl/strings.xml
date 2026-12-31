@@ -32,6 +32,10 @@
     <string name="invalid">Nieprawidłowa szerokość lub długość</string>
     <string name="hint">Dotknij ekranu, aby otworzyć ustawienia</string>
     <string name="credit">Dane pogodowe: Open-Meteo.com (CC BY 4.0)</string>
+    <string name="language">Język</string>
+    <string name="system_default">Język systemu</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Anuluj</string>
     <string-array name="cities">
         <item>Tokio</item>
         <item>Seul</item>

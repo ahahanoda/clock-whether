@@ -11,6 +11,7 @@ Horloge de bureau rétro avec météo pour Android 1.5 (API 3) à 2.3 et plus. A
 - °C / °F, format 12 / 24 heures, format de date de l'appareil
 - Protection contre le marquage : l'affichage bouge de quelques pixels chaque minute, l'écran reste allumé
 - Touchez l'écran ou appuyez sur Menu pour les réglages
+- Langue modifiable dans les réglages (14 langues)
 
 ## Installation
 

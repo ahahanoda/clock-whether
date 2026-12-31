@@ -11,6 +11,7 @@ Android 1.5 (API 3) – 2.3 ve üzeri için hava durumlu retro masa saati. Haric
 - °C / °F, 12 / 24 saat biçimi, cihazınıza uyan tarih biçimi
 - Ekran yanmasına karşı koruma: görüntü her dakika birkaç piksel kayar, ekran açık kalır
 - Ayarlar için ekrana dokunun veya Menü tuşuna basın
+- Dil ayarlardan değiştirilebilir (14 dil)
 
 ## Kurulum
 

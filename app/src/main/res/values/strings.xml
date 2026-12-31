@@ -33,6 +33,10 @@
     <string name="invalid">Invalid latitude / longitude</string>
     <string name="hint">Tap the screen to open settings</string>
     <string name="credit">Weather data by Open-Meteo.com (CC BY 4.0)</string>
+    <string name="language">Language</string>
+    <string name="system_default">System default</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
     <string-array name="cities">
         <item>Tokyo</item>
         <item>Seoul</item>

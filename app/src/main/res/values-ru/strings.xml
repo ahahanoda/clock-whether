@@ -32,6 +32,10 @@
     <string name="invalid">Неверная широта или долгота</string>
     <string name="hint">Коснитесь экрана, чтобы открыть настройки</string>
     <string name="credit">Данные о погоде: Open-Meteo.com (CC BY 4.0)</string>
+    <string name="language">Язык</string>
+    <string name="system_default">Как в системе</string>
+    <string name="ok">ОК</string>
+    <string name="cancel">Отмена</string>
     <string-array name="cities">
         <item>Токио</item>
         <item>Сеул</item>

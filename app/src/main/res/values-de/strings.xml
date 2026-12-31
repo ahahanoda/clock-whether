@@ -32,6 +32,10 @@
     <string name="invalid">Ungültiger Breiten- oder Längengrad</string>
     <string name="hint">Bildschirm antippen für Einstellungen</string>
     <string name="credit">Wetterdaten: Open-Meteo.com (CC BY 4.0)</string>
+    <string name="language">Sprache</string>
+    <string name="system_default">Systemsprache</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Abbrechen</string>
     <string-array name="cities">
         <item>Tokio</item>
         <item>Seoul</item>

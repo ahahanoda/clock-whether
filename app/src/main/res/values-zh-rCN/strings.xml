@@ -32,6 +32,10 @@
     <string name="invalid">纬度或经度无效</string>
     <string name="hint">点击屏幕打开设置</string>
     <string name="credit">天气数据来自 Open-Meteo.com (CC BY 4.0)</string>
+    <string name="language">语言</string>
+    <string name="system_default">跟随系统</string>
+    <string name="ok">确定</string>
+    <string name="cancel">取消</string>
     <string-array name="cities">
         <item>东京</item>
         <item>首尔</item>

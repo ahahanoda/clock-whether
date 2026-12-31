@@ -32,6 +32,10 @@
     <string name="invalid">緯度または経度が正しくありません</string>
     <string name="hint">画面をタップすると設定を開きます</string>
     <string name="credit">天気データ: Open-Meteo.com (CC BY 4.0)</string>
+    <string name="language">言語</string>
+    <string name="system_default">端末の設定に合わせる</string>
+    <string name="ok">OK</string>
+    <string name="cancel">キャンセル</string>
     <string-array name="cities">
         <item>東京</item>
         <item>ソウル</item>

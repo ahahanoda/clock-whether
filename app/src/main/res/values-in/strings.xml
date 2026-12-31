@@ -32,6 +32,10 @@
     <string name="invalid">Lintang atau bujur tidak valid</string>
     <string name="hint">Ketuk layar untuk membuka setelan</string>
     <string name="credit">Data cuaca dari Open-Meteo.com (CC BY 4.0)</string>
+    <string name="language">Bahasa</string>
+    <string name="system_default">Bawaan sistem</string>
+    <string name="ok">Oke</string>
+    <string name="cancel">Batal</string>
     <string-array name="cities">
         <item>Tokyo</item>
         <item>Seoul</item>

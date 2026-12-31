@@ -32,6 +32,10 @@
     <string name="invalid">Latitude ou longitude inválida</string>
     <string name="hint">Toque na tela para abrir as configurações</string>
     <string name="credit">Dados do tempo: Open-Meteo.com (CC BY 4.0)</string>
+    <string name="language">Idioma</string>
+    <string name="system_default">Padrão do sistema</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancelar</string>
     <string-array name="cities">
         <item>Tóquio</item>
         <item>Seul</item>

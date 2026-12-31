@@ -11,6 +11,7 @@ A retro desktop clock with weather for Android 1.5 (API 3) to 2.3, and newer. No
 - °C / °F, 12 / 24-hour clock, date format that follows your device
 - Burn-in protection: the display moves a few pixels every minute, and the screen stays on
 - Tap the screen or press Menu to open settings
+- Change the language in settings (14 languages)
 
 ## Install
 

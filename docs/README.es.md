@@ -11,6 +11,7 @@ Reloj de escritorio retro con el tiempo para Android 1.5 (API 3) a 2.3 y posteri
 - °C / °F, formato de 12 / 24 horas y fecha según tu dispositivo
 - Protección contra quemado: la imagen se desplaza unos píxeles cada minuto y la pantalla no se apaga
 - Toca la pantalla o pulsa Menú para abrir los ajustes
+- Cambia el idioma en los ajustes (14 idiomas)
 
 ## Instalación
 

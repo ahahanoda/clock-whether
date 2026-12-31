@@ -32,6 +32,10 @@
     <string name="invalid">緯度或經度無效</string>
     <string name="hint">輕觸螢幕開啟設定</string>
     <string name="credit">天氣資料來自 Open-Meteo.com (CC BY 4.0)</string>
+    <string name="language">語言</string>
+    <string name="system_default">跟隨系統</string>
+    <string name="ok">確定</string>
+    <string name="cancel">取消</string>
     <string-array name="cities">
         <item>東京</item>
         <item>首爾</item>

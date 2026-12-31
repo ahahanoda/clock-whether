@@ -1,4 +1,4 @@
-package com.android.clock.weather;
+package io.github.ahahanoda.clockweather;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -9,7 +9,10 @@ import java.util.TimeZone;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.os.Bundle;
 import android.os.Handler;
 import android.text.format.DateFormat;
@@ -48,6 +51,19 @@ public class MainActivity extends Activity {
     /** 華氏を標準で使う国・地域 */
     private static final String FAHRENHEIT_COUNTRIES = " US LR BS KY PW FM MH ";
 
+    /** 設定で選べる言語。空文字は端末の設定に従う。LANGUAGE_NAMES と同じ順番 */
+    private static final String[] LANGUAGES = {
+            "", "en", "ja", "zh_CN", "zh_TW", "ko", "es", "pt",
+            "fr", "de", "it", "ru", "in", "tr", "pl"};
+    /** それぞれの言語自身での名前。先頭は翻訳した "system_default" に置き換える */
+    private static final String[] LANGUAGE_NAMES = {
+            "", "English", "日本語", "简体中文", "繁體中文", "한국어", "Español", "Português",
+            "Français", "Deutsch", "Italiano", "Русский", "Bahasa Indonesia", "Türkçe", "Polski"};
+
+    /** 端末側のロケールと、このアプリが最後に適用したロケール */
+    private static Locale systemLocale;
+    private static Locale appliedLocale;
+
     private final Handler handler = new Handler();
     private final Random random = new Random();
 
@@ -67,6 +83,7 @@ public class MainActivity extends Activity {
     private boolean fahrenheit;
     /** 検索で選んだ都市の名前。プリセットや手入力では空 */
     private String placeName;
+    private String language;
     /** 最後に取得した天気。null は未取得 */
     private Weather current;
     private java.text.DateFormat dateFormat;
@@ -110,6 +127,10 @@ public class MainActivity extends Activity {
         // Android 2.2 より前の HttpURLConnection は keep-alive に不具合がある
         System.setProperty("http.keepAlive", "false");
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        prefs = getSharedPreferences("settings", MODE_PRIVATE);
+        language = prefs.getString("language", "");
+        // 画面を組み立てる前に言語を切り替える
+        applyLanguage();
         setContentView(R.layout.main);
 
         root = findViewById(R.id.root);
@@ -119,7 +140,6 @@ public class MainActivity extends Activity {
         weatherView = (TextView) findViewById(R.id.weather);
         statusView = (TextView) findViewById(R.id.status);
 
-        prefs = getSharedPreferences("settings", MODE_PRIVATE);
         latitude = prefs.getString("latitude", CITY_COORDS[0][0]);
         longitude = prefs.getString("longitude", CITY_COORDS[0][1]);
         amber = prefs.getBoolean("amber", false);
@@ -139,6 +159,32 @@ public class MainActivity extends Activity {
                 showSettings();
             }
         });
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        // キーボードの開閉などで端末の言語に戻るので適用し直す
+        applyLanguage();
+    }
+
+    private void applyLanguage() {
+        Locale current = Locale.getDefault();
+        if (appliedLocale == null || !current.equals(appliedLocale)) {
+            systemLocale = current;
+        }
+        Locale target = systemLocale;
+        if (language.length() > 0) {
+            int split = language.indexOf('_');
+            target = split < 0 ? new Locale(language)
+                    : new Locale(language.substring(0, split), language.substring(split + 1));
+        }
+        Locale.setDefault(target);
+        Resources resources = getResources();
+        Configuration config = new Configuration(resources.getConfiguration());
+        config.locale = target;
+        resources.updateConfiguration(config, resources.getDisplayMetrics());
+        appliedLocale = target;
     }
 
     @Override
@@ -385,6 +431,18 @@ public class MainActivity extends Activity {
         theme.check(amber ? R.id.theme_amber : R.id.theme_green);
         hour24Input.setChecked(hour24);
         fahrenheitInput.setChecked(fahrenheit);
+        final Spinner languageInput = (Spinner) view.findViewById(R.id.language);
+        String[] languageNames = (String[]) LANGUAGE_NAMES.clone();
+        languageNames[0] = getString(R.string.system_default);
+        ArrayAdapter<String> languageAdapter = new ArrayAdapter<String>(
+                this, android.R.layout.simple_spinner_item, languageNames);
+        languageAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        languageInput.setAdapter(languageAdapter);
+        for (int i = 0; i < LANGUAGES.length; i++) {
+            if (LANGUAGES[i].equals(language)) {
+                languageInput.setSelection(i);
+            }
+        }
         final int[] selected = {initial};
         searchButton.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
@@ -422,7 +480,7 @@ public class MainActivity extends Activity {
         dialog = new AlertDialog.Builder(this)
                 .setTitle(R.string.settings)
                 .setView(view)
-                .setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
+                .setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int which) {
                         String lat = latitudeInput.getText().toString().trim().replace(',', '.');
                         String lon = longitudeInput.getText().toString().trim().replace(',', '.');
@@ -430,9 +488,10 @@ public class MainActivity extends Activity {
                         saveSettings(lat, lon, searched ? picked[0] : "",
                                 theme.getCheckedRadioButtonId() == R.id.theme_amber,
                                 hour24Input.isChecked(), fahrenheitInput.isChecked());
+                        changeLanguage(LANGUAGES[languageInput.getSelectedItemPosition()]);
                     }
                 })
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(R.string.cancel, null)
                 .create();
         dialog.show();
     }
@@ -525,6 +584,17 @@ public class MainActivity extends Activity {
             showTemperature();
         }
         refreshWeather();
+    }
+
+    /** 言語が変わったら画面を作り直す。 */
+    private void changeLanguage(String newLanguage) {
+        if (newLanguage.equals(language)) {
+            return;
+        }
+        language = newLanguage;
+        prefs.edit().putString("language", language).commit();
+        startActivity(new Intent(this, MainActivity.class));
+        finish();
     }
 
     private static boolean inRange(String text, double limit) {

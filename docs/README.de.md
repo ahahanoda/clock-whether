@@ -11,6 +11,7 @@ Retro-Tischuhr mit Wetter für Android 1.5 (API 3) bis 2.3 und neuer. Ohne exter
 - °C / °F, 12- / 24-Stunden-Format, Datumsformat wie auf dem Gerät
 - Einbrennschutz: Die Anzeige wandert jede Minute um einige Pixel, der Bildschirm bleibt an
 - Bildschirm antippen oder Menü drücken für die Einstellungen
+- Sprache in den Einstellungen wählbar (14 Sprachen)
 
 ## Installation
 

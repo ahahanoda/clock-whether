@@ -11,6 +11,7 @@ Orologio da tavolo retrò con meteo per Android 1.5 (API 3) fino a 2.3 e success
 - °C / °F, formato 12 / 24 ore, formato data del dispositivo
 - Protezione burn-in: l'immagine si sposta di pochi pixel ogni minuto e lo schermo resta acceso
 - Tocca lo schermo o premi Menu per le impostazioni
+- Lingua modificabile nelle impostazioni (14 lingue)
 
 ## Installazione
 

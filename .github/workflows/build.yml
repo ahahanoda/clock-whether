@@ -58,7 +58,7 @@ jobs:
           javac -encoding UTF-8 -source 1.6 -target 1.6 \
             -bootclasspath "$ANDROID_HOME/platforms/android-3/android.jar" \
             -classpath app/build/intermediates/compile_and_runtime_not_namespaced_r_class_jar/release/R.jar \
-            -d /tmp/api3 app/src/main/java/com/android/clock/weather/*.java
+            -d /tmp/api3 app/src/main/java/io/github/ahahanoda/clockweather/*.java
 
       - name: Verify APK
         run: |

@@ -11,6 +11,7 @@ Relógio de mesa retrô com previsão do tempo para Android 1.5 (API 3) a 2.3 e 
 - °C / °F, relógio de 12 / 24 horas e formato de data do aparelho
 - Proteção contra burn-in: a imagem se move alguns pixels a cada minuto e a tela fica ligada
 - Toque na tela ou aperte Menu para abrir as configurações
+- Mude o idioma nas configurações (14 idiomas)
 
 ## Instalação
 
