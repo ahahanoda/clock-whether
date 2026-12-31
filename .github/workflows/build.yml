@@ -58,7 +58,7 @@ jobs:
           javac -encoding UTF-8 -source 1.6 -target 1.6 \
             -bootclasspath "$ANDROID_HOME/platforms/android-3/android.jar" \
             -classpath app/build/intermediates/compile_and_runtime_not_namespaced_r_class_jar/release/R.jar \
-            -d /tmp/api3 app/src/main/java/com/ahahanoda/clockwhether/*.java
+            -d /tmp/api3 app/src/main/java/com/android/clock/weather/*.java
 
       - name: Verify APK
         run: |
@@ -95,7 +95,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION="1.1.$BUILD_NUMBER"
-          APK="clock-and-whether-$VERSION.apk"
+          APK="clock-weather-$VERSION.apk"
           cp app/build/outputs/apk/release/app-release.apk "$APK"
           cp .github/release-notes.md notes.md
           if [ -z "$SIGNING_KEYSTORE" ]; then
@@ -104,5 +104,5 @@ jobs:
           if gh release view "v$VERSION" > /dev/null 2>&1; then
             gh release upload "v$VERSION" "$APK" --clobber
           else
-            gh release create "v$VERSION" "$APK" --title "clock and whether $VERSION" --notes-file notes.md --target "$GITHUB_SHA"
+            gh release create "v$VERSION" "$APK" --title "clock & weather $VERSION" --notes-file notes.md --target "$GITHUB_SHA"
           fi

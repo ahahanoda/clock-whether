@@ -1,2 +1,2 @@
-rootProject.name = "clock-whether"
+rootProject.name = "clock-weather"
 include ':app'

@@ -1,4 +1,4 @@
-package com.ahahanoda.clockwhether;
+package com.android.clock.weather;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;

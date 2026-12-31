@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">clock and whether</string>
+    <string name="app_name">clock &amp; weather</string>
     <string name="sunny">SUNNY</string>
     <string name="cloudy">CLOUDY</string>
     <string name="fog">FOG</string>
